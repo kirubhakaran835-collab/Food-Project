@@ -1,0 +1,20 @@
+<html>
+<head>
+    <title>Order Items List</title>
+</head>
+<body>
+    <h1>Order Items List</h1>
+    <ul>
+        {% for orderitem in orderitems %}
+            <li><strong>Order Item ID:</strong> {{ orderitem.orderitem_id }}</li>
+            <li><strong>Order ID:</strong> {{ orderitem.order.order_id }}</li>
+            <li><strong>Menu Item:</strong> {{ orderitem.item.name }}</li>
+            <li><strong>Restaurant:</strong> {{ orderitem.item.restaurant.name }}</li>
+            <li><strong>Price per Item:</strong> ₹{{ orderitem.item.price }}</li>
+            <li><strong>Quantity:</strong> {{ orderitem.quantity }}</li>
+            <li><strong>Total:</strong>₹{{ orderitem.total_amount }}</li>
+            <br>
+        {% endfor %}
+    </ul>
+</body>
+</html>

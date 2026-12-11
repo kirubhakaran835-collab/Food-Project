@@ -1,0 +1,249 @@
+.App {
+  min-height: 100vh;
+  text-align: center;
+  padding: 24px;
+  background: #f7f8fb;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+.auth-page,
+.dashboard-page,
+.home-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #1f2937;
+}
+
+.auth-card,
+.dashboard-card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+}
+
+.auth-card h1 {
+  margin-bottom: 12px;
+  font-size: 2rem;
+}
+
+.auth-card p {
+  margin-bottom: 24px;
+  color: #4b5563;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-card label {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  font-weight: 600;
+  color: #111827;
+}
+
+.auth-card input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.auth-card button,
+.button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.auth-card button {
+  background: #2563eb;
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.auth-card button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.auth-help {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.auth-help a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.home-header,
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 24px 20px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.home-header h1,
+.dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.home-header p,
+.dashboard-header p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.header-actions,
+.dashboard-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.button {
+  background: #2563eb;
+  color: white;
+}
+
+.button-secondary {
+  background: #e0e7ff;
+  color: #1d4ed8;
+}
+
+.button-ghost {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #1f2937;
+}
+
+.restaurant-list,
+.order-table {
+  display: grid;
+  gap: 18px;
+}
+
+.restaurant-card,
+.dashboard-card {
+  padding: 22px;
+}
+
+.restaurant-card {
+  text-align: left;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.restaurant-card h2 {
+  margin-top: 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 24px;
+}
+
+.dashboard-card {
+  padding: 22px;
+}
+
+.order-table {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.order-table h2 {
+  margin-top: 0;
+}
+
+.order-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.order-table-header {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.order-table-row:last-child {
+  border-bottom: none;
+}
+
+.error {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: #fee2e2;
+  border-radius: 12px;
+  color: #b91c1c;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

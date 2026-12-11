@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7faff; margin: 0; padding: 0; }
+        .page { max-width: 1024px; margin: auto; padding: 24px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .header h1 { margin: 0; color: #1f2937; }
+        .nav-links a { margin-left: 16px; color: #3b82f6; text-decoration: none; font-weight: 600; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .summary-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .summary-card h2 { margin: 0 0 10px; font-size: 18px; color: #555; }
+        .summary-card p { font-size: 28px; margin: 0; color: #111827; }
+        .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .panel .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .panel .card h3 { margin-top: 0; }
+        .panel ul { list-style: none; padding: 0; margin: 0; }
+        .panel li { padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+        .panel li:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <div>
+                <h1>Delivery Dashboard</h1>
+                <p>Monitor delivery persons and orders in one place.</p>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h2>Delivery Persons</h2>
+                <p>{{ deliverypersons_count }}</p>
+            </div>
+            <div class="summary-card">
+                <h2>Total Orders</h2>
+                <p>{{ orders_count }}</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="card">
+                <h3>Delivery Person</h3>
+                <ul>
+                    {% for person in deliverypersons %}
+                        <li>{{ person.name }} — {{ person.phone }}</li>
+                    {% empty %}
+                        <li>No delivery persons found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Recent Orders</h3>
+                <ul>
+                    {% for item in orders %}
+                        <li>Order #{{ item.order_id }} from user {{ item.user.user_name }}</li>
+                    {% empty %}
+                        <li>No orders found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

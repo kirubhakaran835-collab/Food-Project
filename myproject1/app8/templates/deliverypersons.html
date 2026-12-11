@@ -1,0 +1,17 @@
+<html>
+<head>
+    <title>Delivery Persons List</title>
+</head>
+<body>
+    <h1>Delivery Persons List</h1>
+    <ul>
+        {% for deliveryperson in deliverypersons %}
+            <li><strong>ID:</strong> {{ deliveryperson.deliveryperson_id }}</li>
+            <li><strong>Name:</strong> {{ deliveryperson.name }}</li>
+            <li><strong>Phone:</strong> {{ deliveryperson.phone }}</li>
+            <li><strong>Email:</strong> {{ deliveryperson.email }}</li>
+            <br>
+        {% endfor %}
+    </ul>
+</body>
+</html>

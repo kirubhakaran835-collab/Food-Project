@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fffaf0; margin: 0; padding: 0; }
+        .page { max-width: 1024px; margin: auto; padding: 24px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .header h1 { margin: 0; color: #1f2937; }
+        .nav-links a { margin-left: 16px; color: #2563eb; text-decoration: none; font-weight: 600; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .summary-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .summary-card h2 { margin: 0 0 10px; font-size: 18px; color: #555; }
+        .summary-card p { font-size: 28px; margin: 0; color: #111827; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .card h3 { margin-top: 0; }
+        .card ul { list-style: none; padding: 0; margin: 0; }
+        .card li { padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+        .card li:last-child { border-bottom: none; }
+        .form-section { margin-top: 24px; }
+        .form-card { background: #ffffff; border-radius: 14px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); margin-bottom: 24px; }
+        .form-card h3 { margin-top: 0; color: #1f2937; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: 600; color: #374151; }
+        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .btn { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-danger { background: #ef4444; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-secondary { background: #10b981; }
+        .btn-secondary:hover { background: #5543f7; }
+        .inline-form { display: inline-block; margin-left: 12px; }
+        .alerts { margin-bottom: 24px; }
+        .alert { border-radius: 10px; padding: 16px; margin-bottom: 12px; font-weight: 600; }
+        .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .alert-warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+        .card li { display: flex; align-items: center; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <div>
+                <h1>Restaurant Dashboard</h1>
+                <p>Manage restaurants and menu item summaries.</p>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+
+        {% if messages %}
+            <div class="alerts">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="summary">
+            <div class="summary-card">
+                <h2>Restaurants</h2>
+                <p>{{ restaurants_count }}</p>
+            </div>
+            <div class="summary-card">
+                <h2>Menu Items</h2>
+                <p>{{ menuitems_count }}</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Restaurants</h3>
+                <ul>
+                    {% for restaurant in restaurants %}
+                        <li>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            {% if restaurant.image %}
+                                <img src="{{ restaurant.image.url }}" alt="{{ restaurant.name }}" style="width:56px; height:56px; object-fit:cover; border-radius:8px;" />
+                            {% endif %}
+                            <span>{{ restaurant.name }} — {{ restaurant.location }}</span>
+                        </div>
+                        <form method="post" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="restaurant_id" value="{{ restaurant.restaurant_id }}">
+                            <button type="submit" name="delete_restaurant" class="btn btn-danger">Delete</button>
+                        </form>
+                    </li>
+                    {% empty %}
+                        <li>No restaurants found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Menu Items</h3>
+                <ul>
+                    {% for item in menuitems %}
+                        <li>
+                            <span>{{ item.name }} — {{ item.price }}</span>
+                            <form method="post" class="inline-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="item_id" value="{{ item.item_id }}">
+                                <button type="submit" name="delete_menuitem" class="btn btn-danger">Delete</button>
+                                
+                            </form>
+                        </li>
+                    {% empty %}
+                        <li>No menu items found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="grid">
+                <div class="form-card">
+                    <h3>Add New Restaurant</h3>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="restaurant_name">Restaurant Name</label>
+                            <input type="text" id="restaurant_name" name="restaurant_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="restaurant_location">Location</label>
+                            <input type="text" id="restaurant_location" name="restaurant_location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="restaurant_image">Restaurant Image (Optional)</label>
+                            <input type="file" id="restaurant_image" name="restaurant_image" accept="image/*">
+                        </div>
+                        <button type="submit" name="add_restaurant" class="btn">Add Restaurant</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Add Menu Item</h3>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="menuitem_restaurant">Restaurant</label>
+                            <select id="menuitem_restaurant" name="menuitem_restaurant" required>
+                                <option value="">Select Restaurant</option>
+                                {% for restaurant in restaurants %}
+                                    <option value="{{ restaurant.restaurant_id }}">{{ restaurant.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuitem_name">Item Name</label>
+                            <input type="text" id="menuitem_name" name="menuitem_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuitem_price">Price</label>
+                            <input type="number" id="menuitem_price" name="menuitem_price" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuitem_image">Image (Optional)</label>
+                            <input type="file" id="menuitem_image" name="menuitem_image" accept="image/*">
+                        </div>
+                        <button type="submit" name="add_menuitem" class="btn btn-secondary">Add Menu Item</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>Create Order Item</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="order_menuitem">Menu Item</label>
+                        <select id="order_menuitem" name="order_menuitem" required>
+                            <option value="">Select Item</option>
+                            {% for item in menuitems %}
+                                <option value="{{ item.item_id }}">{{ item.name }} — {{ item.restaurant.name }} (₹{{ item.price }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="order_quantity">Quantity</label>
+                        <input type="number" id="order_quantity" name="order_quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order_location">Delivery Location</label>
+                        <input type="text" id="order_location" name="order_location" required>
+                    </div>
+                    <button type="submit" name="add_orderitem" class="btn btn-secondary">Create Order Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

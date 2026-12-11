@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Items List</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9fbff; color: #1f2937; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        h1 { margin-bottom: 20px; text-align: center; }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .item-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(227, 227, 227, 0.06);
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .item-card:hover { transform: translateY(-2px); }
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .item-info p { margin: 6px 0; }
+        .price { font-size: 18px; font-weight: bold; color: #059669; }
+        .restaurant-name { color: #6b7280; font-size: 14px; }
+        .btn-order {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-order:hover { background: #1d4ed8; }
+        .btn-delete {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: #ef4444;
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-delete:hover { background: #dc2626; }
+        .message { padding: 10px; margin-bottom: 20px; border-radius: 8px; }
+        .message.error { background: #fee2e2; color: #dc2626; }
+        .message.success { background: #d1fae5; color: #059669; }
+        .empty { text-align: center; color: #6b7280; font-size: 18px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <div style="text-align: right; padding: 10px; background: #f9fbff;">
+        <a href="{% url 'home' %}" style="color: #2563eb; text-decoration: none; margin-right: 10px;">Home</a>
+        <a href="{% url 'logout' %}" style="color: #2563eb; text-decoration: none;">Logout</a>
+    </div>
+    <div class="container">
+        <h1>Menu Items List</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        <form method="GET" style="margin-bottom: 20px; text-align: center;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search menu items..." style="padding: 10px; width: 300px; border-radius: 8px; border: 1px solid #d1d5db;">
+            <button type="submit" style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer;">Search</button>
+        </form>
+        {% if menuitems %}
+            <div class="item-grid">
+                {% for menuitem in menuitems %}
+                    <div class="item-card">
+                        {% if menuitem.image %}
+                            <img src="{{ menuitem.image.url }}" alt="{{ menuitem.name }}" class="item-image">
+                        {% else %}
+                            <div class="item-image" style="background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #9ca3af;">
+                                No Image
+                            </div>
+                        {% endif %}
+                        <div class="item-info">
+                            <p><strong>{{ menuitem.name }}</strong></p>
+                            <p class="restaurant-name">by {{ menuitem.restaurant.name }}</p>
+                            <p class="price">₹{{ menuitem.price }}</p>
+                            <p><small>Item ID: {{ menuitem.item_id }}</small></p>
+                            <a href="{% url 'customer_dashboard' %}?item_id={{ menuitem.item_id }}" class="btn-order">Order</a>
+                            {% if user.role == 'admin' %}
+                            <form method="post" action="{% url 'menuitem_list' %}" style="display:inline-block; margin-left: 10px;">
+                                {% csrf_token %}
+                                <input type="hidden" name="item_id" value="{{ menuitem.item_id }}">
+                                <button type="submit" name="delete_menuitem" value="1" class="btn-delete">Delete</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">No menu items available.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
